@@ -7,10 +7,6 @@ import { business, serviceCategories, galleryCategories, galleryItems, testimoni
 
 // ─── Navigation ───────────────────────────────────────────────────────────────
 export function buildNav() {
-  const linkItems = navLinks.map(l =>
-    `<a href="${l.href}">${l.label}</a>`
-  ).join('');
-
   return `
     <nav id="navbar" role="navigation" aria-label="Main navigation">
       <div class="nav-inner">
@@ -18,8 +14,8 @@ export function buildNav() {
           <span class="nav-brand-name">${business.name.toUpperCase()}</span>
           <span class="nav-brand-sub">${business.subtitle}</span>
         </a>
-        <div class="nav-links" role="list">
-          ${navLinks.map(l => `<a href="${l.href}" role="listitem">${l.label}</a>`).join('')}
+        <div class="nav-links">
+          ${navLinks.map(l => `<a href="${l.href}">${l.label}</a>`).join('')}
         </div>
         <a href="#contact" class="btn btn-gold nav-book" aria-label="Book an appointment">Book Now</a>
         <button class="nav-hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">

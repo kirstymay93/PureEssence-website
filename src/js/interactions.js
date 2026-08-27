@@ -220,10 +220,15 @@ export function initForm() {
       message:        document.getElementById('inputMessage').value.trim(),
     };
 
-    // TODO: Replace the console.log below with your chosen form service.
-    // Options: Formspree, EmailJS, Netlify Forms, a custom API endpoint, etc.
-    // Example Formspree: fetch('https://formspree.io/f/YOUR_ID', { method:'POST', body: JSON.stringify(data) })
-    console.info('[PureEssence] Enquiry form submission:', data);
+    // TODO: Connect to your chosen form service before going live.
+    // Options: Formspree, EmailJS, Netlify Forms, or a custom API endpoint.
+    // Example (Formspree):
+    //   await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    //     body: JSON.stringify(data),
+    //   });
+    void data; // remove this line once the form service is connected
 
     // Show success state
     form.querySelectorAll('.form-grid, button[type="submit"], .form-notice').forEach(el => {
